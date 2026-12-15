@@ -15,7 +15,7 @@ jobs:
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: projects/563931602180/locations/global/workloadIdentityPools/trident-github-externalpool/OIDC/github-provider
+          workload_identity_provider: projects/563931602180/locations/global/workloadIdentityPools/trident-github-externalpool/providers/github-provider
           service_account: trident-cloudrunadmin@nhilab-trident.iam.gserviceaccount.com
 
       - name: Set up Cloud SDK
