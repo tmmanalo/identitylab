@@ -1,0 +1,25 @@
+name: Test GCP Auth
+
+on:
+  # Allows you to run this workflow manually from the GitHub "Actions" tab
+  workflow_dispatch:
+
+jobs:
+  test-auth:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/563931602180/locations/global/workloadIdentityPools/trident-github-externalpool/subject/SUBJECT_ATTRIBUTE_VALUE
+          service_account: trident-cloudrunadmin@nhilab-trident.iam.gserviceaccount.com
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Verify Connection
+        run: gcloud auth list
